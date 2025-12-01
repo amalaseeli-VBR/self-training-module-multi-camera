@@ -1,0 +1,15 @@
+faiss-cpu
+opencv-python
+numpy
+torch
+ultralytics
+pillow
+git+https://github.com/openai/CLIP.git
+flask
+cryptography
+PyYAML
+pyodbc
+scikit-learn
+pyautogui
+transformers
+scipy

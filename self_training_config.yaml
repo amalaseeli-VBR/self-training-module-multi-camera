@@ -1,0 +1,87 @@
+camera_orientation:
+  # flip_code: 0 (vertical), 1 (horizontal), -1 (both/180 rot)
+  # rotate_code: ROTATE_90_CLOCKWISE, ROTATE_90_COUNTERCLOCKWISE, ROTATE_180
+  0: { flip_code: null, rotate_code: "ROTATE_90_CLOCKWISE" } 
+  1: { flip_code: null,    rotate_code: "ROTATE_90_CLOCKWISE" }
+  2: { flip_code: null, rotate_code: "ROTATE_90_CLOCKWISE" } 
+
+detector:
+  imgsz: 384      
+  conf: 0.30        
+  iou: 0.50        
+  device: "cpu"
+  # device: "cpu"   # Uncomment to force CPU; set to "cuda" if you want GPU
+
+capture:
+  padding_percent: 0.05
+  stable_req: 8
+  auto_delay_ms: 2500
+  tol: 50
+  min_novelty: 0.25
+  yaw_steps: 6
+  diag_per_corner: 1
+  include_center: true
+
+# Lean, high�?'value augmentation set
+augmentations:
+  gamma: true
+  rotate: true
+  zoom: true
+  color_jitter: true
+  cutout: true
+  skew: false
+  noise: false
+  blur: false
+  flip: false
+  flip_gamma: false
+  flip_rotate: false
+  flip_zoom: false
+
+retrieval:
+
+  accept_threshold: 0.80
+ 
+  margin_threshold: 0.05 
+  faiss_top_k: 5   
+  top_k: 5
+
+  clip_threshold: 0.80
+  combo_threshold: 0.88  
+  color_fusion:
+    enabled: true
+    weight: 0.50   # 0..1; higher trusts embedding less and color more
+    min_sim: 0.25  # if top color sim below this and another label is higher by delta, prefer that
+    delta: 0.15
+
+ensemble:
+  mode: always   # options: always | confirm | never
+  weights: { dinov2: 0.5, clip: 2.0 }
+
+realtime:
+  detector_interval: 2         
+  stable_wait_frames: 3        
+  require_stable_for_detect: false  
+  detect_round_robin: false    # Run detection on all cameras each cycle
+  embed_every_n_frames: 3      
+  confirm_band: [0.60, 0.80]   
+  tracker_min_hits: 1
+  tracker_max_age: 3
+  max_detections_per_cam: 8
+  tracker_iou_threshold: 0.3  # Lower threshold for matching detections to existing tracks, prevents duplicates.
+  box_expand_ratio: 0.15   # expand YOLO boxes for better coverage
+
+viewer:
+  fit_mode: "roi_priority"  # Options: "cover", "contain", "stretch", "roi_priority"
+  corner_pad_ratio: 0.20     # Move corner targets closer to edges for easier corner captures
+
+models:
+  clip_local_dir: models/clip-vit-large-patch14
+  dinov2_local_dir: models/dinov2-base
+
+color:
+  enabled: true
+  hbins: 32
+  sbins: 32
+  version: 1
+  s_min: 55
+  v_min: 30
